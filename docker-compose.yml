@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: cse_minio
+    ports:
+      - "9000:9000" # Cổng API S3
+      - "9001:9001" # Cổng Web Console (dùng để chụp ảnh Bucket cho Chương 3)
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    command: server /data --console-address ":9001"
+    volumes:
+      - ./minio_data:/data

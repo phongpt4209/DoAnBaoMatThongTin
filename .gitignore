@@ -1,0 +1,9 @@
+minio_data/
+downloads/
+venv/
+.venv/
+__pycache__/
+*.bin
+*.enc
+*.exe
+.env
